@@ -1,9 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const STORAGE_KEYS = {
-    bookings: "soraRoastBookings",
-    settings: "soraRoastSettings",
-    session: "soraRoastAdminDemoSession",
-  };
+  const store = window.SoraPlatform;
+  if (!store) return;
 
   const STATUS_LABEL = {
     pending: "待確認",
@@ -12,87 +9,16 @@ document.addEventListener("DOMContentLoaded", () => {
     cancelled: "已取消",
   };
 
-  const DEFAULT_SETTINGS = {
-    beanName: "衣索比亞 水洗耶加雪菲",
-    beanNotes: "白花香・佛手柑・柔和蜂蜜尾韻",
-  };
-
-  const formatDate = (dateObj) => {
-    const y = dateObj.getFullYear();
-    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-    const d = String(dateObj.getDate()).padStart(2, "0");
-    return `${y}-${m}-${d}`;
-  };
-
-  const getOffsetDate = (days) => {
-    const d = new Date();
-    d.setDate(d.getDate() + days);
-    return formatDate(d);
-  };
-
-  const getSeedBookings = () => {
-    const today = getOffsetDate(0);
-    const tomorrow = getOffsetDate(1);
-    const dayAfter = getOffsetDate(2);
-    const stamp = today.replace(/-/g, "");
-    return [
-      {
-        id: "seed-1",
-        refCode: `#SR-${stamp}-01`,
-        name: "陳思羽",
-        email: "siyu.chen@campus.edu.tw",
-        date: today,
-        time: "13:00",
-        count: "2 位",
-        note: "希望靠窗插座位，預留兩份焙茶司康",
-        status: "confirmed",
-        createdAt: new Date().toISOString(),
-      },
-      {
-        id: "seed-2",
-        refCode: `#SR-${stamp}-02`,
-        name: "林柏宇",
-        email: "boyu.lin@campus.edu.tw",
-        date: today,
-        time: "15:30",
-        count: "1 位",
-        note: "攜帶筆電趕專題報告",
-        status: "pending",
-        createdAt: new Date().toISOString(),
-      },
-      {
-        id: "seed-3",
-        refCode: `#SR-${tomorrow.replace(/-/g, "")}-03`,
-        name: "張語桐",
-        email: "yutong.chang@campus.edu.tw",
-        date: tomorrow,
-        time: "10:00",
-        count: "3 位",
-        note: "小組討論，需要較大木桌",
-        status: "pending",
-        createdAt: new Date().toISOString(),
-      },
-      {
-        id: "seed-4",
-        refCode: `#SR-${dayAfter.replace(/-/g, "")}-04`,
-        name: "黃子軒",
-        email: "zixuan.huang@campus.edu.tw",
-        date: dayAfter,
-        time: "18:00",
-        count: "2 位",
-        note: "內用巴斯克乳酪蛋糕",
-        status: "completed",
-        createdAt: new Date().toISOString(),
-      },
-    ];
-  };
-
   // DOM 參照
   const loginScreen = document.getElementById("loginScreen");
   const loginForm = document.getElementById("loginForm");
   const loginError = document.getElementById("loginError");
+  const loginBackStoreBtn = document.getElementById("loginBackStoreBtn");
+
   const adminShell = document.getElementById("adminShell");
   const logoutBtn = document.getElementById("logoutBtn");
+  const sidebarBackStoreBtn = document.getElementById("sidebarBackStoreBtn");
+  const settingsGoStoreBtn = document.getElementById("settingsGoStoreBtn");
 
   const sidebar = document.getElementById("sidebar");
   const sidebarOverlay = document.getElementById("sidebarOverlay");
@@ -135,9 +61,10 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentFilter = "all";
   let toastTimer = null;
 
-  todayLabel.textContent = `今天日期：${getOffsetDate(0)}`;
-  newDateInput.value = getOffsetDate(0);
-  newDateInput.min = getOffsetDate(0);
+  const today = store.getOffsetDate(0);
+  todayLabel.textContent = `今天日期：${today}`;
+  newDateInput.value = today;
+  newDateInput.min = today;
 
   const showToast = (msg) => {
     toast.textContent = msg;
@@ -146,61 +73,13 @@ document.addEventListener("DOMContentLoaded", () => {
     toastTimer = window.setTimeout(() => toast.classList.remove("is-show"), 2600);
   };
 
-  // 資料存取
-  const getBookings = () => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.bookings);
-      if (!raw) {
-        const seed = getSeedBookings();
-        localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(seed));
-        return seed;
-      }
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return getSeedBookings();
-    }
-  };
-
-  const saveBookings = (list) => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(list));
-    } catch {
-      // 忽略空間限制
-    }
-  };
-
-  const getSettings = () => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.settings);
-      if (!raw) return { ...DEFAULT_SETTINGS };
-      const parsed = JSON.parse(raw);
-      return {
-        beanName: parsed.beanName || DEFAULT_SETTINGS.beanName,
-        beanNotes: parsed.beanNotes || DEFAULT_SETTINGS.beanNotes,
-      };
-    } catch {
-      return { ...DEFAULT_SETTINGS };
-    }
-  };
-
-  const saveSettings = (settings) => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
-    } catch {
-      // 忽略空間限制
-    }
-  };
-
-  // 解析人數數字
   const parseGuestCount = (countStr) => {
     const match = String(countStr || "").match(/\d+/);
     return match ? Number(match[0]) : 1;
   };
 
-  // 渲染 KPI 與表格
   const renderBookings = () => {
-    const all = getBookings();
+    const all = store.getBookings();
     const pendingCount = all.filter((b) => b.status === "pending").length;
     const confirmedCount = all.filter((b) => b.status === "confirmed").length;
     const activeGuests = all
@@ -226,14 +105,12 @@ document.addEventListener("DOMContentLoaded", () => {
     filtered.forEach((item) => {
       const tr = document.createElement("tr");
 
-      // 預約編號
       const tdRef = document.createElement("td");
       const refSpan = document.createElement("span");
       refSpan.className = "ref-code";
       refSpan.textContent = item.refCode || "-";
       tdRef.appendChild(refSpan);
 
-      // 顧客資訊
       const tdCustomer = document.createElement("td");
       const nameEl = document.createElement("span");
       nameEl.className = "customer-name";
@@ -243,20 +120,16 @@ document.addEventListener("DOMContentLoaded", () => {
       emailEl.textContent = item.email;
       tdCustomer.append(nameEl, emailEl);
 
-      // 日期時段
       const tdTime = document.createElement("td");
       tdTime.textContent = `${item.date} ${item.time}`;
 
-      // 人數
       const tdCount = document.createElement("td");
       tdCount.textContent = item.count;
 
-      // 備註
       const tdNote = document.createElement("td");
       tdNote.className = "note-cell";
       tdNote.textContent = item.note || "—";
 
-      // 狀態徽章
       const tdStatus = document.createElement("td");
       const badge = document.createElement("span");
       const safeStatus = STATUS_LABEL[item.status] ? item.status : "pending";
@@ -264,7 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
       badge.textContent = STATUS_LABEL[safeStatus];
       tdStatus.appendChild(badge);
 
-      // 操作
       const tdAction = document.createElement("td");
       const actionWrap = document.createElement("div");
       actionWrap.className = "action-cell";
@@ -280,11 +152,10 @@ document.addEventListener("DOMContentLoaded", () => {
         select.appendChild(opt);
       });
       select.addEventListener("change", () => {
-        const updated = getBookings().map((row) =>
+        const updated = store.getBookings().map((row) =>
           row.id === item.id ? { ...row, status: select.value } : row
         );
-        saveBookings(updated);
-        renderBookings();
+        store.saveBookings(updated);
         showToast(`已將 ${item.name} 的預約標記為「${STATUS_LABEL[select.value]}」`);
       });
 
@@ -294,9 +165,8 @@ document.addEventListener("DOMContentLoaded", () => {
       delBtn.textContent = "刪除";
       delBtn.addEventListener("click", () => {
         if (!window.confirm(`確定要刪除「${item.name}」的預約紀錄嗎？`)) return;
-        const next = getBookings().filter((row) => row.id !== item.id);
-        saveBookings(next);
-        renderBookings();
+        const next = store.getBookings().filter((row) => row.id !== item.id);
+        store.saveBookings(next);
         showToast("已刪除該筆預約紀錄");
       });
 
@@ -308,9 +178,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  // 設定頁同步
+  // 當前台送出預約或後台異動資料時即時重新渲染
+  window.addEventListener("sora:bookings-changed", renderBookings);
+
+  // 今日手沖設定
   const loadSettingsUI = () => {
-    const settings = getSettings();
+    const settings = store.getSettings();
     settingBeanName.value = settings.beanName;
     settingBeanNotes.value = settings.beanNotes;
     previewBeanName.textContent = settings.beanName;
@@ -318,11 +191,11 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   settingBeanName.addEventListener("input", () => {
-    previewBeanName.textContent = settingBeanName.value || DEFAULT_SETTINGS.beanName;
+    previewBeanName.textContent = settingBeanName.value || store.DEFAULT_SETTINGS.beanName;
   });
 
   settingBeanNotes.addEventListener("input", () => {
-    previewBeanNotes.textContent = settingBeanNotes.value || DEFAULT_SETTINGS.beanNotes;
+    previewBeanNotes.textContent = settingBeanNotes.value || store.DEFAULT_SETTINGS.beanNotes;
   });
 
   settingsForm.addEventListener("submit", (event) => {
@@ -330,8 +203,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const beanName = settingBeanName.value.trim();
     const beanNotes = settingBeanNotes.value.trim();
     if (!beanName || !beanNotes) return;
-    saveSettings({ beanName, beanNotes });
-    showToast("已儲存！前台「今日手沖推薦」已同步更新");
+    store.saveSettings({ beanName, beanNotes });
+    showToast("已儲存！前台主視覺卡片已即時更新");
   });
 
   // 篩選與搜尋
@@ -349,14 +222,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // 重設示範資料
   resetDemoBtn.addEventListener("click", () => {
     if (!window.confirm("確定要重設為預設示範預約資料嗎？")) return;
-    saveBookings(getSeedBookings());
-    renderBookings();
+    store.saveBookings(store.getSeedBookings());
     showToast("已還原預設示範預約資料");
   });
 
   // 匯出 CSV（含 UTF-8 BOM 以支援 Excel 繁體中文）
   exportCsvBtn.addEventListener("click", () => {
-    const rows = getBookings();
+    const rows = store.getBookings();
     const header = ["預約編號", "姓名", "電子信箱", "日期", "時段", "人數", "狀態", "備註"];
     const escapeCell = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
     const csvLines = [
@@ -383,7 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `sora-roast-bookings-${getOffsetDate(0)}.csv`;
+    a.download = `sora-roast-bookings-${store.getOffsetDate(0)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     showToast("已匯出預約 CSV 報表");
@@ -402,9 +274,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.target === addModal) setModalOpen(false);
   });
 
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && addModal.classList.contains("is-open")) {
+      setModalOpen(false);
+    }
+  });
+
   addBookingForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    const list = getBookings();
+    const list = store.getBookings();
     const dateVal = newDateInput.value;
     const refDate = dateVal.replace(/-/g, "");
     const nextSeq = String(list.length + 1).padStart(2, "0");
@@ -423,11 +301,10 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     list.unshift(record);
-    saveBookings(list);
+    store.saveBookings(list);
     addBookingForm.reset();
-    newDateInput.value = getOffsetDate(0);
+    newDateInput.value = store.getOffsetDate(0);
     setModalOpen(false);
-    renderBookings();
     showToast(`已新增 ${record.name} 的預約`);
   });
 
@@ -458,6 +335,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // 切換回前台
+  const goStorefront = () => {
+    closeSidebar();
+    store.switchView("storefront");
+  };
+  loginBackStoreBtn.addEventListener("click", goStorefront);
+  sidebarBackStoreBtn.addEventListener("click", goStorefront);
+  settingsGoStoreBtn.addEventListener("click", goStorefront);
+
   // 示範登入狀態管理
   const enterDashboard = () => {
     loginScreen.hidden = true;
@@ -467,14 +353,22 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const leaveDashboard = () => {
-    sessionStorage.removeItem(STORAGE_KEYS.session);
+    sessionStorage.removeItem(store.STORAGE_KEYS.session);
     adminShell.hidden = true;
     loginScreen.hidden = false;
+    closeSidebar();
   };
 
-  if (sessionStorage.getItem(STORAGE_KEYS.session) === "true") {
+  if (sessionStorage.getItem(store.STORAGE_KEYS.session) === "true") {
     enterDashboard();
   }
+
+  window.addEventListener("sora:view-changed", (event) => {
+    if (event.detail?.view === "admin" && sessionStorage.getItem(store.STORAGE_KEYS.session) === "true") {
+      renderBookings();
+      loadSettingsUI();
+    }
+  });
 
   loginForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -482,7 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const pass = document.getElementById("adminPass").value;
     if (user === "admin" && pass === "sora2026") {
       loginError.textContent = "";
-      sessionStorage.setItem(STORAGE_KEYS.session, "true");
+      sessionStorage.setItem(store.STORAGE_KEYS.session, "true");
       enterDashboard();
     } else {
       loginError.textContent = "帳號或密碼不正確，請使用示範帳密 admin / sora2026。";
