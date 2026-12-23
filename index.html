@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>拾光烘豆所 Sora Roast Coffee｜校園周邊自家烘焙咖啡</title>
+  <meta
+    name="description"
+    content="校園步行 3 分鐘的質感自家烘焙咖啡小店，提供淺中焙單品手沖、靜音充電座位與每日手作甜點。"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+  <!-- 區塊 1：頂部導覽列 -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="拾光烘豆所 回到頂端">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.6" />
+            <path d="M10.5 15.5h9.5v3.2a4.75 4.75 0 0 1-9.5 0v-3.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M20 16.5h1.6a2.1 2.1 0 0 1 0 4.2H19.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M13 11.8c0-1.1.8-1.4.8-2.4M16.8 11.8c0-1.1.8-1.4.8-2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>拾光烘豆所</strong>
+          <small>Sora Roast</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="展開或收合導覽選單"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="主導覽">
+        <a href="#hero" class="nav-link">品牌故事</a>
+        <a href="#features" class="nav-link">主打特色</a>
+        <a href="#contact" class="nav-cta">預約座位</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 區塊 2：首頁吸睛主視覺區（Hero） -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            校園步行 3 分鐘．每日新鮮自家烘焙
+          </p>
+          <h1>在課堂與日常之間，<br />留一杯剛好的溫柔。</h1>
+          <p class="hero-subtitle">
+            我們專注於淺中焙單品手沖與安靜的閱讀空間，陪你度過趕報告的午後，也盛接放空發呆的片刻。
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">立即預約座位</a>
+            <a href="#features" class="btn btn-secondary">看看主打特色</a>
+          </div>
+          <div class="hero-meta" aria-label="店家亮點">
+            <div>
+              <strong>24</strong>
+              <span>靜音插座座位</span>
+            </div>
+            <div>
+              <strong>Weekly</strong>
+              <span>每週限量新鮮烘豆</span>
+            </div>
+            <div>
+              <strong>-NT$15</strong>
+              <span>學生證內用優惠</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="手沖咖啡主視覺插畫">
+          <div class="arch-frame">
+            <div class="arch-sun" aria-hidden="true"></div>
+            <svg class="hero-illustration" viewBox="0 0 360 400" role="img" aria-label="溫潤木質氛圍的手沖咖啡壺與陶瓷咖啡杯">
+              <defs>
+                <linearGradient id="wallLight" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F7EFE4" />
+                  <stop offset="100%" stop-color="#E3D3BE" />
+                </linearGradient>
+                <linearGradient id="coffeeLiquid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6B422B" />
+                  <stop offset="100%" stop-color="#3E2C23" />
+                </linearGradient>
+                <linearGradient id="tableWood" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#C89F79" />
+                  <stop offset="100%" stop-color="#9A6D4A" />
+                </linearGradient>
+              </defs>
+
+              <!-- Backdrop glow -->
+              <rect width="360" height="400" fill="url(#wallLight)" />
+              <!-- Soft window shadow bars -->
+              <g opacity="0.22" fill="#FFFFFF">
+                <rect x="34" y="34" width="66" height="190" rx="6" />
+                <rect x="114" y="34" width="66" height="190" rx="6" />
+              </g>
+
+              <!-- Decorative dried branch -->
+              <path d="M275 305 Q292 225 322 145" stroke="#6E5341" stroke-width="2.6" fill="none" stroke-linecap="round" />
+              <ellipse cx="298" cy="212" rx="14" ry="7" transform="rotate(-35 298 212)" fill="#8B967D" opacity="0.82" />
+              <ellipse cx="316" cy="176" rx="12" ry="6" transform="rotate(-28 316 176)" fill="#9CA68E" opacity="0.78" />
+              <ellipse cx="282" cy="238" rx="13" ry="6" transform="rotate(-145 282 238)" fill="#7F8A72" opacity="0.75" />
+
+              <!-- Wooden table -->
+              <rect x="0" y="294" width="360" height="106" fill="url(#tableWood)" />
+              <line x1="0" y1="294" x2="360" y2="294" stroke="#E5C8A8" stroke-width="2" opacity="0.65" />
+
+              <!-- Contact shadows -->
+              <ellipse cx="145" cy="312" rx="76" ry="11" fill="#3E2C23" opacity="0.16" />
+              <ellipse cx="268" cy="322" rx="46" ry="8" fill="#3E2C23" opacity="0.15" />
+
+              <!-- Pour-over carafe (server) -->
+              <path d="M108 218 L182 218 L198 298 C200 307 193 313 184 313 L106 313 C97 313 90 307 92 298 Z" fill="rgba(255,255,255,0.68)" stroke="#3E2C23" stroke-width="2.4" stroke-linejoin="round" />
+              <!-- Coffee inside carafe -->
+              <path d="M100 264 L190 264 L196 297 C198 305 192 310 183 310 L107 310 C98 310 92 305 94 297 Z" fill="url(#coffeeLiquid)" opacity="0.92" />
+              <ellipse cx="145" cy="264" rx="45" ry="5.5" fill="#7C4E33" />
+              <!-- Carafe handle -->
+              <path d="M185 229 C214 228 218 282 195 289" fill="none" stroke="#3E2C23" stroke-width="4" stroke-linecap="round" />
+              <!-- Glass highlight -->
+              <path d="M118 228 L108 296" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+
+              <!-- Ceramic V60 Dripper -->
+              <path d="M84 148 L206 148 L166 212 L124 212 Z" fill="#FAF7F2" stroke="#3E2C23" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M112 212 H178 V220 C178 223 175 225 172 225 H118 C115 225 112 223 112 220 Z" fill="#EFE8DE" stroke="#3E2C23" stroke-width="2.4" />
+              <!-- Filter paper peeking -->
+              <path d="M98 148 L112 126 L186 138 L194 148 Z" fill="#F3EADF" stroke="#3E2C23" stroke-width="1.8" stroke-linejoin="round" />
+              <!-- Rib lines on dripper -->
+              <path d="M112 156 L132 204 M145 156 L145 204 M178 156 L158 204" stroke="#D5C7B8" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Delicate aroma steam -->
+              <g fill="none" stroke="#B8734A" stroke-width="2.4" stroke-linecap="round" opacity="0.58">
+                <path class="steam steam-1" d="M128 118 C118 100 138 88 128 70" />
+                <path class="steam steam-2" d="M150 112 C140 94 160 80 150 62" />
+                <path class="steam steam-3" d="M268 242 C258 226 276 216 268 200" />
+              </g>
+
+              <!-- Ceramic cup -->
+              <path d="M236 258 H300 V296 C300 311 288 323 268 323 C248 323 236 311 236 296 Z" fill="#FAF7F2" stroke="#3E2C23" stroke-width="2.4" />
+              <path d="M300 268 H312 C321 268 325 275 325 282 C325 291 319 297 310 297 H299" fill="none" stroke="#3E2C23" stroke-width="2.4" stroke-linecap="round" />
+              <ellipse cx="268" cy="259" rx="31" ry="5" fill="#4A2D1F" />
+              <!-- Saucer -->
+              <ellipse cx="268" cy="323" rx="46" ry="7.5" fill="#EFE8DE" stroke="#3E2C23" stroke-width="2.2" />
+
+              <!-- Scattered coffee beans -->
+              <g fill="#4E3224">
+                <ellipse cx="64" cy="326" rx="9" ry="6" transform="rotate(-24 64 326)" />
+                <ellipse cx="82" cy="340" rx="8" ry="5.5" transform="rotate(32 82 340)" />
+                <ellipse cx="212" cy="346" rx="8" ry="5.5" transform="rotate(-12 212 346)" />
+              </g>
+              <g fill="none" stroke="#C89F79" stroke-width="1.2" stroke-linecap="round">
+                <path d="M58 328 Q64 324 70 324" />
+                <path d="M77 338 Q82 340 87 343" />
+                <path d="M206 347 Q212 344 218 345" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="hero-float-card">
+            <span class="float-badge">今日手沖推薦</span>
+            <strong id="dailyBeanName">衣索比亞 水洗耶加雪菲</strong>
+            <p id="dailyBeanNotes">白花香・佛手柑・柔和蜂蜜尾韻</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 3：3 張主打特色卡片 -->
+    <section class="features section-tinted" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-label">OUR FEATURES</span>
+          <h2>我們最在乎的三件事</h2>
+          <p>從豆子、空間到甜點，為校園日常多一點講究。</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 10h12v5a6 6 0 0 1-12 0v-5Z" />
+                  <path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16.8" />
+                  <path d="M8.5 6.5c0-1.3 1-1.6 1-2.8M12.5 6.5c0-1.3 1-1.6 1-2.8" />
+                  <path d="M4 21h14" />
+                </svg>
+              </div>
+              <span class="feature-tag">DAILY BREW</span>
+            </div>
+            <h3>單品手沖咖啡</h3>
+            <p>
+              每週新鮮烘焙衣索比亞與哥倫比亞產區豆款，由咖啡師現場手沖，保留花香與明亮果酸層次。
+            </p>
+            <div class="feature-foot">內用 NT$130 起．出示學生證折 15 元</div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 18h16" />
+                  <path d="M6 18v-8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8" />
+                  <path d="M9 12h6" />
+                  <path d="M12 4v4" />
+                </svg>
+              </div>
+              <span class="feature-tag">STUDY FRIENDLY</span>
+            </div>
+            <h3>靜音充電座位</h3>
+            <p>
+              全店 24 席皆附插座與高速 Wi-Fi，柔和黃光與寬敞木桌，最適合閱讀、筆電作業與小組討論。
+            </p>
+            <div class="feature-foot">平日不限時．提供免費延長線借用</div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4c2.8 0 5 1.8 5 4H7c0-2.2 2.2-4 5-4Z" />
+                  <path d="M5 12h14v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-5Z" />
+                  <path d="M5 12c1.2 1.2 2.4 1.2 3.5 0s2.3-1.2 3.5 0 2.3 1.2 3.5 0 2.3-1.2 3.5 0" />
+                </svg>
+              </div>
+              <span class="feature-tag">BAKE DAILY</span>
+            </div>
+            <h3>手作限量甜點</h3>
+            <p>
+              每日清晨出爐巴斯克乳酪蛋糕、焙茶司康與肉桂捲，低糖配方不膩口，剛好配上一杯熱拿鐵。
+            </p>
+            <div class="feature-foot">每日 11:00 供應．售完為止</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 4：底部聯絡我們／預約表單 -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <span class="section-label">CONTACT &amp; BOOKING</span>
+            <h2>預約你的專屬座位</h2>
+            <p class="contact-lead">
+              想保留窗邊插座位或訂購外帶甜點，填寫表單後我們會盡快與你確認。
+            </p>
+
+            <ul class="info-list">
+              <li>
+                <span class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>地址</strong>
+                  <p>大學路二段 128 巷 6 號（圖書館側門步行 3 分鐘）</p>
+                </div>
+              </li>
+              <li>
+                <span class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>營業時間</strong>
+                  <p>週一至週五 09:00–20:00｜週末 10:00–19:00</p>
+                </div>
+              </li>
+              <li>
+                <span class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>電話</strong>
+                  <p><a href="tel:+886223456789">(02) 2345-6789</a></p>
+                </div>
+              </li>
+              <li>
+                <span class="info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Email</strong>
+                  <p><a href="mailto:hello@soraroast.tw">hello@soraroast.tw</a></p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="booking-card">
+            <form id="bookingForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="guestName">姓名 <span class="required" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="guestName"
+                    name="guestName"
+                    placeholder="例如：林小明"
+                    autocomplete="name"
+                    required
+                  />
+                  <small class="error-msg" id="guestNameError" role="alert"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="guestEmail">電子信箱 <span class="required" aria-hidden="true">*</span></label>
+                  <input
+                    type="email"
+                    id="guestEmail"
+                    name="guestEmail"
+                    placeholder="name@campus.edu.tw"
+                    autocomplete="email"
+                    required
+                  />
+                  <small class="error-msg" id="guestEmailError" role="alert"></small>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="bookingDate">預約日期 <span class="required" aria-hidden="true">*</span></label>
+                  <input
+                    type="date"
+                    id="bookingDate"
+                    name="bookingDate"
+                    required
+                  />
+                  <small class="error-msg" id="bookingDateError" role="alert"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="bookingTime">預約時段 <span class="required" aria-hidden="true">*</span></label>
+                  <select id="bookingTime" name="bookingTime" required>
+                    <option value="">請選擇時段</option>
+                    <option value="10:00">10:00</option>
+                    <option value="13:00">13:00</option>
+                    <option value="15:30">15:30</option>
+                    <option value="18:00">18:00</option>
+                  </select>
+                  <small class="error-msg" id="bookingTimeError" role="alert"></small>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="guestCount">預約人數 <span class="required" aria-hidden="true">*</span></label>
+                <select id="guestCount" name="guestCount" required>
+                  <option value="">請選擇人數</option>
+                  <option value="1 位">1 位</option>
+                  <option value="2 位">2 位</option>
+                  <option value="3 位">3 位</option>
+                  <option value="4 位（以上請來電）">4 位（以上請來電）</option>
+                </select>
+                <small class="error-msg" id="guestCountError" role="alert"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="guestNote">備註需求 <span class="optional">（選填）</span></label>
+                <textarea
+                  id="guestNote"
+                  name="guestNote"
+                  rows="3"
+                  placeholder="例如：需要靠插座座位、預計預留焙茶司康"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                <span class="btn-label">送出預約申請</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 拾光烘豆所 Sora Roast Coffee｜本網站為課程實作範例</p>
+      <div class="footer-links">
+        <a href="admin.html" class="footer-link">後台管理</a>
+        <a href="#top" class="back-to-top">回到頂端 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 預約成功回饋彈窗（Modal） -->
+  <div
+    class="modal-backdrop"
+    id="successModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </div>
+      <h3 id="modalTitle">預約已收到！期待與你見面</h3>
+      <p class="modal-message" id="modalMessage"></p>
+      <div class="modal-ref">
+        <span>預約編號</span>
+        <strong id="modalRefCode">#SR-20261223-01</strong>
+      </div>
+      <button type="button" class="btn btn-primary modal-close-btn" id="modalCloseBtn">
+        好的，返回瀏覽
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
